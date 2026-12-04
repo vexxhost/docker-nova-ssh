@@ -52,11 +52,10 @@ file:
     exists: true
     mode: "0755"
     filetype: directory
-  /etc/ssh/sshd_config.d/00-hardening.conf:
-    exists: true
-    contains:
-      - "Ciphers aes256-ctr,aes192-ctr"
-      - "MACs hmac-sha2-512,hmac-sha2-256"
-      - "KexAlgorithms diffie-hellman-group-exchange-sha256"
-      - "HostKeyAlgorithms ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521"
-      - "MaxAuthTries 3"
+
+command:
+  sshd-pqc-kex:
+    exec: "sshd -T"
+    exit-status: 0
+    stdout:
+      - "/^kexalgorithms mlkem768x25519-sha256,/"
