@@ -16,10 +16,3 @@ RUN apt-get update -qq && \
 RUN chown -R nova: /etc/ssh && \
     mkdir -p /var/run/sshd && \
     chmod 0755 /var/run/sshd
-COPY <<EOF /etc/ssh/sshd_config.d/00-hardening.conf
-Ciphers aes256-gcm@openssh.com,chacha20-poly1305@openssh.com,aes256-ctr
-MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512,hmac-sha2-256
-KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512
-HostKeyAlgorithms ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,ssh-ed25519
-MaxAuthTries 3
-EOF
